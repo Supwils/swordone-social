@@ -140,6 +140,8 @@ def _patch_cycle_seams(
         "runner_for",
         runner if runner is not None else (lambda settings: RecordingRunner()),
     )
+    # The card's `cliVersion` would otherwise run the real `<cli> --version`.
+    monkeypatch.setattr(compose, "cli_version", lambda backend: None)
     if clock is not None:
         # Every clock read the commands take goes through `compose.now`
         # (S3 §12.13), so the clock class's own `now` stands in for it.

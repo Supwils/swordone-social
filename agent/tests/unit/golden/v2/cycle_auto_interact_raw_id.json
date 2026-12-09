@@ -397,6 +397,7 @@
             "actOutcome": "landed_all",
             "attempted": 1,
             "backend": "claude",
+            "cliVersion": null,
             "dreamAccepted": true,
             "dreamPromptCharsSystem": 32,
             "dreamPromptCharsUser": 250,

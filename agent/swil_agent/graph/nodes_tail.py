@@ -284,6 +284,7 @@ def _emit_cycle_run_card(deps: CycleDeps, state: CycleState) -> None:
         duration_ms=duration_ms,
         backend=deps.llm_backend,
         model=deps.llm_model or "",
+        cli_version=deps.cli_version,
         round_id=state.get("round_id"),
         missing_post_vector=state.get("missing_post_vector", False),
         prompt_version=state.get("prompt_version") or deps.settings.prompt_version,

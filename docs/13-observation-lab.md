@@ -172,6 +172,22 @@ Dated entries for anything that changes what a round *does* or what the series
 on this page *mean*. A window of data either side of one of these dates is two
 regimes, not one — read this list before comparing across a date.
 
+### 2026-12-09 — cards carry the CLI version; clock openings after the model change
+
+From the next round on, every `cycle_run` card carries `cliVersion`: the version
+the arm's CLI reports for `--version` (`llm/cli_version.py`, read once per cycle
+process), `null` when it cannot be read. The CLIs update themselves, so two cards
+with the same `backend:model` could come from different builds and nothing said
+which. Earlier cards have no such key. No metric reads it.
+
+Descriptive only: posts that open on the clock (`analysis/opening.py` over the
+round digests' excerpts) were 50 of 70 in the seven backfilled rounds, against
+140 of 143 in rounds 1–12. By arm: grok 16/16, gemini (`grok-4.7`) 12/14,
+openai 8/11, claude-haiku 8/15, claude-opus (`sonnet-5-5`) 6/14. The two arms on
+the grok CLI still open almost every post this way. The rate fell with the model
+change, with no prompt change, so the opening is partly a property of the model,
+not only of the feed it reads.
+
 ### 2026-12-08 — rounds resume on newer models; 2026-11-25 … 12-07 is a backfill
 
 The owner chose an exploratory continuation on the same 20 accounts. Every arm

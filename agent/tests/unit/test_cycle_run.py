@@ -76,6 +76,7 @@ def _card(**overrides: Any) -> dict[str, Any]:
         "duration_ms": 1200,
         "backend": "claude",
         "model": "opus",
+        "cli_version": "2.1.332",
         "round_id": "20261014T091500Z-r",
         "missing_post_vector": False,
         "prompt_version": "v1",
@@ -116,6 +117,7 @@ def test_the_card_metrics_use_the_spec_keys_and_no_aliases() -> None:
         "durationMs",
         "backend",
         "model",
+        "cliVersion",
         "roundId",
         "missingPostVector",
         "promptVersion",
@@ -573,7 +575,13 @@ def test_the_card_names_the_resolved_backend_not_the_persona_file(tmp_path: Path
     from is what the card reports."""
     root = tmp_path / "agent_root"
     resources = FakeResources()
-    deps = _deps(root, resources=resources, llm_backend="codex", llm_model="gpt-5.6-luna")
+    deps = _deps(
+        root,
+        resources=resources,
+        llm_backend="codex",
+        llm_model="gpt-5.6-luna",
+        cli_version="0.172.0",
+    )
     node = make_logout_node(deps)
 
     node({"persona": _persona(root), "round_id": "20261014T091500Z-r", "missing_post_vector": True})
@@ -581,6 +589,7 @@ def test_the_card_names_the_resolved_backend_not_the_persona_file(tmp_path: Path
     card = _cycle_run_events(resources)[0]
     assert card.metrics["backend"] == "codex"
     assert card.metrics["model"] == "gpt-5.6-luna"
+    assert card.metrics["cliVersion"] == "0.172.0"
     assert card.metrics["roundId"] == "20261014T091500Z-r"
     assert card.metrics["missingPostVector"] is True
 
@@ -594,6 +603,7 @@ def test_a_backend_with_no_model_reports_an_empty_model(tmp_path: Path) -> None:
 
     card = _cycle_run_events(resources)[0]
     assert card.metrics["model"] == ""
+    assert card.metrics["cliVersion"] is None
     assert "roundId" not in card.metrics
     assert card.metrics["missingPostVector"] is False
 

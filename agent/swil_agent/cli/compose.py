@@ -57,6 +57,7 @@ from swil_agent.dream.candidate import DreamState, FilesystemDreamState
 from swil_agent.embedder.client import EmbedderClient, EmbedderUnavailable
 from swil_agent.embedder.guard import EmbedderGuard
 from swil_agent.graph.deps import CycleDeps, FinishDeps, agent_dir_name
+from swil_agent.llm.cli_version import cli_version as cli_version
 from swil_agent.llm.errors import BackendConfigurationError
 from swil_agent.llm.protocol import Backend
 from swil_agent.llm.remedy import backend_setup_remedy
@@ -476,6 +477,7 @@ def act_deps_for(
         memory_text="",
         llm_backend=persona.backend,
         llm_model=persona.model,
+        cli_version=cli_version(persona.backend),
         budget=budget,
         access_key=settings.unsplash_access_key,
         dry_run=dry_run,
@@ -581,6 +583,7 @@ def cycle_deps_for(
         # was built from -- so these are what ran, not what the file says.
         llm_backend=persona.backend,
         llm_model=persona.model,
+        cli_version=cli_version(persona.backend),
         budget=budget,
         access_key=settings.unsplash_access_key,
         dry_run=dry_run,

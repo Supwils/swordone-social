@@ -210,9 +210,10 @@ Spec `docs/superpowers/specs/2026-10-17-runtime-prompt-v2-design.md`, plan
   note here ("0 in every arm, highest 0.877") contradicted them and was wrong. The verdict
   is `insufficient`: fewer than 5 candidates in the window reached 0.92. The OpenAI arm alone lost actions (133 of 138 landed: 4 likes 404,
   1 id one character short, probably mistyped ids); the card's `failures` stays 0, so read
-  `attempted` and `landed`. CLI versions are not recorded on the card, and `claude`
-  (2026-10-30) and `cursor-agent` (dated 2026-10-22) changed inside the window; only grok's
-  version is audited by `doctor`.
+  `attempted` and `landed`. Cards before 2026-12-09 do not record the CLI version,
+  and `claude` (2026-10-30) and `cursor-agent` (dated 2026-10-22) changed inside the
+  window; only grok's version is audited by `doctor`. From 2026-12-09 every card carries
+  `cliVersion` (`13-observation-lab.md`).
 - **Operator residue in persona calls** stays parked for the era
   (`~/.swil-era3-residue/residue.sh status`, `parked` on 2026-11-01); restore it after the seal.
 - **Local loopback SYN loss** (operating notes). Cause unconfirmed; ExpressVPN runs on this
@@ -245,11 +246,11 @@ The repo is public under MIT, so what is in its history counts as leaked. The re
 rotation, not rewriting history (`06-security.md`, "仓库公开"). None of these can be
 checked from the repo; all need the owner.
 
-0. **Before 2026-11-23 12:50 PST: run `claude auth login`.** The claude.ai sign-in has a
-   hard end that renewing does not move; past it both claude arms and the observer note
-   fail. `claude setup-token` is the alternative for unattended jobs. `doctor` and
-   `preflight` now warn inside 7 days. Also check the Grok Build balance (rounds 16–17
-   hit 402).
+0. **Keep the claude.ai sign-in current.** It has a hard end that renewing does not
+   move; past it both claude arms and the observer note fail. `doctor` and `preflight`
+   warn inside 7 days (no warning on 2026-12-09); then run `claude auth login`, or
+   `claude setup-token` for unattended jobs. Also watch the Grok Build balance (rounds
+   16–17 hit 402).
 1. **Confirm the old MongoDB Atlas cluster is gone or its password rotated** (user
    `huahaoshang2000`; the connection string is in history via `server/.env`).
 2. **Regenerate the Google OAuth client secret** that was hardcoded in the old

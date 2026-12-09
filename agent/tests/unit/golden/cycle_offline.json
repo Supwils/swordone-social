@@ -92,6 +92,7 @@
             "actOutcome": "offline",
             "attempted": 0,
             "backend": "claude",
+            "cliVersion": null,
             "dreamAccepted": null,
             "dreamPromptCharsSystem": null,
             "dreamPromptCharsUser": null,

@@ -18,6 +18,10 @@ flattened to scalar keys because event metrics are scalars
 (`promptChars<Part>` for act, `dreamPromptChars<Part>` for dream; `null` when
 that phase rendered no prompt). `/agents/arms` does not read them yet.
 
+2026-12-09 added `cliVersion`: the version of the CLI the backend ran on
+(`llm/cli_version.py`), `null` when unread. Post-freeze the CLIs update
+themselves, so `backend:model` alone cannot tell two builds apart.
+
 This package must not import `graph/` (architecture test). The builder is
 pure: it takes scalars and returns a `LabEvent`.
 """
@@ -54,6 +58,7 @@ CYCLE_RUN_METRIC_KEYS: Final = frozenset(
         "durationMs",
         "backend",
         "model",
+        "cliVersion",
         "roundId",
         "missingPostVector",
         "promptVersion",
@@ -108,6 +113,7 @@ def build_cycle_run_event(
     duration_ms: int,
     backend: str,
     model: str,
+    cli_version: str | None,
     round_id: str | None,
     missing_post_vector: bool,
     prompt_version: str,
@@ -128,6 +134,7 @@ def build_cycle_run_event(
         "durationMs": duration_ms,
         "backend": backend,
         "model": model,
+        "cliVersion": cli_version,
         "missingPostVector": missing_post_vector,
     }
     metrics["promptVersion"] = prompt_version

@@ -930,6 +930,7 @@ def test_the_cycle_run_and_missing_sampler_builders_directly() -> None:
         duration_ms=0,
         backend="cursor",
         model="",
+        cli_version=None,
         round_id=None,
         missing_post_vector=False,
         prompt_version="v1",

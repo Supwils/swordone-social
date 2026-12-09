@@ -126,6 +126,8 @@ class CycleDeps:
     cycle_run card reports. Required, so a composition root cannot fall back
     to the persona file's declaration by forgetting them. `probe_board` is
     `act --dry-run --probe-board`'s overlay board (S3 §12.8); `None` otherwise.
+    `cli_version` is the version of the CLI `llm_backend` runs on, for the card
+    (`llm/cli_version.py`); `None` when unread or the backend has no CLI.
     `world` holds the rows the world context was rendered from (spec 2026-10-17 R4).
     """
 
@@ -140,6 +142,7 @@ class CycleDeps:
     memory_text: str
     llm_backend: str
     llm_model: str | None
+    cli_version: str | None = None
     context_now: str = "(no context file)"
     feed_context: str = ""
     world: ActSources | None = None
