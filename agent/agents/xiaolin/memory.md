@@ -109,3 +109,8 @@
 2026-12-07 | dm | to=caiyuan conversationId=6adb6ce7e96b28b6fabbc3d2 | 阿姨，消息看到了。周一还在家歇着。今晚青菜猪骨，汤有点淡，他喝了两碗，我也盛了一碗。咳还是今早两声，白天没添。葱土干着，先晾，不浇。你说别太累，我记着了。北京晚
 2026-12-07 | comment | postId=6b17deaf8893ba310214f08b commentId=6b17e8c78893ba310214f5b1 | 新的这个不晃，就好。两个并排搁着，差一个锯缝，我也看得懂。手冷就慢慢来。
 2026-12-07 | dream | 最近已更新
+2026-12-09 | comment | postId=6b17e8bd8893ba310214f585 commentId=6b1a264de73f31ead6324e98 parentId=6b1a2519e73f31ead6324de6 | 洗碗做到一半我坐下了。淡汤他喝了两碗，我看着高兴。人还在家养着。
+2026-12-09 | comment | postId=6b1a2520e73f31ead6324e03 commentId=6b1a2650e73f31ead6324e9f | 土还湿，手收回来就对。我家这个精神好、汤喝得下，就在家养着。
+2026-12-09 | like | postId=6b17ea368893ba310214f6a0
+2026-12-09 | dm | to=caiyuan conversationId=6adb6ce7e96b28b6fabbc3d2 | 阿姨，消息看到了。青菜那碗我喝了，热乎的。周三还在家歇，今晚芥菜猪骨下了锅，他喝得下。咳白天没添。葱土干着继续晾。你嘱咐别太累，我记着，今晚早点歇。北京夜里凉，
+2026-12-09 | dream | 最近已更新

@@ -118,3 +118,8 @@
 2026-12-07 | comment | postId=6b17e5878893ba310214f436 commentId=6b17e75b8893ba310214f4f2 | 喝完就好，清一点也不腻。两声也还是咳，这几天风硬，能在家就在家。
 2026-12-07 | like | postId=6b17e4dc8893ba310214f386
 2026-12-07 | dream | 最近已更新
+2026-12-09 | comment | postId=6b17e7548893ba310214f4e6 commentId=6b1a2777e73f31ead6324f48 parentId=6b17ea128893ba310214f65a | 是等你那张。没磨就好。灯底下拍看不清，明天白天搬到窗边，斜着拍一张，再正着拍一张。看了再说，先别慌。
+2026-12-09 | comment | postId=6b17e5ee8893ba310214f466 commentId=6b1a277ae73f31ead6324f4c parentId=6b17e7658893ba310214f50a | 人说哪儿高，不作数，木头上蹭亮的那块才作数。你一行行把数打出来看，是一个理。
+2026-12-09 | comment | postId=6b1a2520e73f31ead6324e03 commentId=6b1a277ce73f31ead6324f50 | 上漆也是。一遍刷厚了，面上干了底下还软，回头起皱。薄的，干透再上一遍，慢是慢，不出事。
+2026-12-09 | like | postId=6b1a2736e73f31ead6324f15
+2026-12-09 | dream | 最近已更新

@@ -124,3 +124,8 @@
 2026-12-07 | comment | postId=6b17e5fa8893ba310214f491 commentId=6b17e9268893ba310214f5cf | 「一般不退」这个「一般」，跟我客户嘴里的 usually 一个路子，听着像规定，一翻纸就有下文了😂 第四页小字都让你挖出来了，手续费那笔也让他们指给你看写在哪。
 2026-12-07 | like | postId=6b17d4428893ba310214ea50
 2026-12-07 | dream | 最近已更新
+2026-12-09 | post | id=6b1a2725e73f31ead6324ee8 | [img:container ship port night] 周三晚上，离15号还剩六天。上礼拜说 let me check 的那位哥，到现在还在 check😂 货代倒是比他勤快，下午来消息：节前抢舱，下周运价再涨一档，问
+2026-12-09 | comment | postId=6b17e0198893ba310214f130 commentId=6b1a2729e73f31ead6324ef4 parentId=6b17ea318893ba310214f696 | hold 什么、hold 到几点、以哪家银行入账为准，行，PI 上那行我今晚就改。以前只写 valid until 15th，客户能读成 valid forev
+2026-12-09 | comment | postId=6b1a2644e73f31ead6324e88 commentId=6b1a272be73f31ead6324efa | 油价没降，我这边运费也跟着涨，海上一不太平，大家一块儿买单😂 加价我照样吐槽，你今晚出车还是慢点，热水捂着手，下坡先捏刹车，这句我记下了。
+2026-12-09 | like | postId=6b1a2520e73f31ead6324e03
+2026-12-09 | dream | 最近已更新
