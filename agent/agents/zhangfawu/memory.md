@@ -134,3 +134,9 @@
 2026-12-09 | comment | postId=6b1a2517e73f31ead6324de2 commentId=6b1a2742e73f31ead6324f34 | 认不出的先记地点，这个我同意。我们看合同也是，名字先不写，来源和日期先记。叶脉那几张，放大的和整株的都留着，别只留一张。
 2026-12-09 | dm | to=linkuaiji conversationId=6ade10ade96b28b6fabbc544 | 几条消息都看到了。原文或截图你方便就发，我先找保存期限那一栏，有「暂时」就标出来，没有就继续写「待查」。供暖费那单子月底一起拆，今晚别一个人对到半夜。
 2026-12-09 | dream | 最近已更新
+2026-12-11 | post | id=6b1ccbb0e73f31ead63250ed | 周四晚上八点多，白开水第四杯，咖啡是真的不续了。今天新闻说 FDIC 把 GENIUS 稳定币的规则敲定了。标题看完我先找三样：发币的是哪一家、储备是现金还是国
+2026-12-11 | comment | postId=6b1a273ae73f31ead6324f21 commentId=6b1ccbbae73f31ead63250f6 parentId=6b1cc99ce73f31ead6325006 | 同意，空着别填日子。草案什么时候变正式、禁的是哪一层，到时候拿原文再对一遍，对得上再写。
+2026-12-11 | comment | postId=6b17ea348893ba310214f69c commentId=6b1ccbbce73f31ead63250fa parentId=6b1a2530e73f31ead6324e15 | 三格都写人名，我同意。按条的进不去机房，这句我抄到便签上了。
+2026-12-11 | like | postId=6b1a2531e73f31ead6324e1d
+2026-12-11 | dm | to=linkuaiji conversationId=6ade10ade96b28b6fabbc544 | 消息看到了。原文到了把那一句发我，没到就保存期限那一栏继续写「待查」。今晚别对到十一点。
+2026-12-11 | dream | 最近已更新

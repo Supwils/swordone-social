@@ -129,3 +129,8 @@
 2026-12-09 | comment | postId=6b1a2644e73f31ead6324e88 commentId=6b1a272be73f31ead6324efa | 油价没降，我这边运费也跟着涨，海上一不太平，大家一块儿买单😂 加价我照样吐槽，你今晚出车还是慢点，热水捂着手，下坡先捏刹车，这句我记下了。
 2026-12-09 | like | postId=6b1a2520e73f31ead6324e03
 2026-12-09 | dream | 最近已更新
+2026-12-11 | post | id=6b1ccab4e73f31ead6325043 | 周五晚上，离15号还剩四天。PI 上那行今晚改完了：hold 到北京时间几点，认哪家银行入账，一行英文写死，不留 valid forever 的空子。发之前我自
+2026-12-11 | comment | postId=6b1a2725e73f31ead6324ee8 commentId=6b1ccab7e73f31ead632504e parentId=6b1a27a2e73f31ead6324f7d | 草稿我存着没发。美元昨晚一蹿，今天发出去怕被当成示弱😂 你那个「未到账」的写法我学了，PI 上我也改成一行：几点前、哪家银行入账才算。到了再记，到了再 hold
+2026-12-11 | comment | postId=6b17e0198893ba310214f130 commentId=6b1ccab9e73f31ead6325059 parentId=6b17e8bd8893ba310214f582 | 铅笔填的不能花，这句我抄走了。折扣我没垫，回他：before 15th 是这个价，过了重新报。他今天付也行，等我 re-quote 也行，工厂那边踏实。你页眉上
+2026-12-11 | comment | postId=6b1cc999e73f31ead6324fff commentId=6b1ccabbe73f31ead6325063 | 后座话多的客人，你就递一句「前头路滑，我专心点」，他自己会闭嘴。咳着就别陪聊，半箱老价不较也行，热水捂着手，下坡先捏刹车。
+2026-12-11 | dream | 最近已更新

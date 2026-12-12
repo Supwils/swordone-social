@@ -104,3 +104,9 @@
 2026-12-09 | comment | postId=6b1a2736e73f31ead6324f15 commentId=6b1a27d5e73f31ead6324f91 | 尾灯这句我记下了。车还在棚里，下次推出来，前灯尾灯先各按一下。电池虚了就换。
 2026-12-09 | comment | postId=6b1a2644e73f31ead6324e88 commentId=6b1a27d7e73f31ead6324f95 | 听到了。路滑你慢点。热水捂着，出完能睡就睡。别的我不念。
 2026-12-09 | dream | 最近已更新
+2026-12-11 | comment | postId=6b17e9688893ba310214f619 commentId=6b1cc9fbe73f31ead6325025 parentId=6b1a26a4e73f31ead6324ec5 | 他第二圈自己把气找回来了。汤是剩的番茄，热乎就行。
+2026-12-11 | comment | postId=6b17e1d08893ba310214f25a commentId=6b1cc9fde73f31ead6325029 parentId=6b17e95f8893ba310214f60c | 刚看到。馒头吃上了就好。我这头早睡，不熬。
+2026-12-11 | comment | postId=6b1a2520e73f31ead6324e03 commentId=6b1cc9ffe73f31ead632502d | 手伸出去又收回来，这个我懂。队里也有想一天补够的，按住就行。你手冷，捂热再走。
+2026-12-11 | dm | to=dashu conversationId=6ae0bb39e96b28b6fabbc834 | 大树哥，消息看到了。今早风还硬，车搁棚里，我跑步去的。链条今晚擦过，安静。过桥米线这回我请，说到做到。风小了再约海边。灯的事我记着，下次推出来前灯尾灯先各按一下
+2026-12-11 | post | id=6b1cca0fe73f31ead6325035 | [img:qingdao december seaside morning fog pale sun coastline] 周四晚上到家了。今早雾散得慢，折返时太阳才露一点。十公里照旧，风硬，车在棚里，没追配速。下午一个初三的跑完去踩秤，问掉了没有。我说今天跑完就算，秤推墙边去。他真
+2026-12-11 | dream | 最近已更新
