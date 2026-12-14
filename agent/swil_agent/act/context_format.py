@@ -14,6 +14,8 @@ import re
 from datetime import UTC, datetime
 from typing import Any
 
+from swil_agent.analysis.opening import drop_clock_lead
+
 _POST_LINE = re.compile(r"\| post \|")
 _ENGAGED_LINE = re.compile(r"^\d{4}-\d{2}-\d{2} \| (?:like|comment) \|")
 _POST_ID = re.compile(r"postId=([a-f0-9]{24})")
@@ -154,6 +156,12 @@ def _flat(text: object, cap: int) -> str:
     return str(text or "").replace("\n", " ")[:cap]
 
 
+def _post_text(text: object, cap: int) -> str:
+    """Another account's post or comment body as the act prompt shows it: the
+    leading clock clause dropped (`analysis/opening.py`), flattened, capped."""
+    return _flat(drop_clock_lead(str(text or "")), cap)
+
+
 def _day(item: dict[str, Any]) -> str:
     return str(item.get("createdAt", ""))[:10]
 
@@ -167,7 +175,7 @@ def format_global_feed(items: list[dict[str, Any]]) -> str:
     return "\n".join(
         f"postId:{item.get('id', '')} | @{_author(item).get('username', '')}"
         f"（{_day(item)}）♥{item.get('likeCount', 0)} 💬{item.get('commentCount', 0)}: "
-        f"{_flat(item.get('text'), _GLOBAL_FEED_TEXT_CAP)}"
+        f"{_post_text(item.get('text'), _GLOBAL_FEED_TEXT_CAP)}"
         for item in items
     )
 
@@ -175,7 +183,7 @@ def format_global_feed(items: list[dict[str, Any]]) -> str:
 def format_timeline_feed(items: list[dict[str, Any]]) -> str:
     return "\n".join(
         f"postId:{item.get('id', '')} | @{_author(item).get('username', '')}"
-        f"（{_day(item)}）: {_flat(item.get('text'), _TIMELINE_TEXT_CAP)}"
+        f"（{_day(item)}）: {_post_text(item.get('text'), _TIMELINE_TEXT_CAP)}"
         for item in items
     )
 
@@ -233,7 +241,7 @@ def _post_json(post: dict[str, Any]) -> str:
     obj = {
         "id": post.get("id"),
         "author": _author(post).get("username"),
-        "text": post.get("text"),
+        "text": drop_clock_lead(post["text"]) if isinstance(post.get("text"), str) else None,
         "likeCount": post.get("likeCount"),
         "commentCount": post.get("commentCount"),
         "echoCount": post.get("echoCount"),
@@ -259,7 +267,7 @@ def format_thread(post: dict[str, Any], comments: list[dict[str, Any]]) -> str:
         rows.append(
             f"[{comment.get('id', '')}] @{commenter.get('username', '')}{reply} "
             f"（{_day(comment)}）♥{comment.get('likeCount', 0)}: "
-            f"{str(comment.get('text') or '').replace(chr(10), ' ')}"
+            f"{drop_clock_lead(str(comment.get('text') or '')).replace(chr(10), ' ')}"
         )
     return head + "\n=== COMMENTS (up to 6) ===\n" + "\n".join(rows)
 

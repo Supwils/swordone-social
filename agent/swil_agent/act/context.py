@@ -42,6 +42,7 @@ from swil_agent.act.context_format import (
     select_thread_targets,
 )
 from swil_agent.act.memory import retrieve_memory
+from swil_agent.analysis.opening import drop_clock_lead, drop_clock_lead_in_memory_line
 from swil_agent.api.client import ApiError
 from swil_agent.api.resources import Resources
 from swil_agent.llm.runner import Runner
@@ -112,8 +113,11 @@ _NOW_FALLBACK_LIMIT: Final = 15
 # different endpoints.
 _TOPIC_SEARCH_LIMIT: Final = 12
 
-_NOW_DATE_FORMAT: Final = "%Y年%m月%d日 %H:%M"
-_FEED_DATE_FORMAT: Final = "%Y-%m-%d %H:%M"
+_NOW_DATE_FORMAT: Final = "%Y年%m月%d日"
+"""Date only since 2026-12-14. Every round starts near 20:00, and the
+minute-precise "20:32" read as "晚上八点多" in most posts
+(docs/13-observation-lab.md, 2026-12-14)."""
+_FEED_DATE_FORMAT: Final = "%Y-%m-%d"
 
 
 def format_now_feed(items: list[dict[str, Any]]) -> str:
@@ -128,7 +132,8 @@ def format_now_feed(items: list[dict[str, Any]]) -> str:
     """
     return "\n".join(
         f"- [{item.get('id', '')}] {_author(item).get('displayName', '')}"
-        f"（{_day(item)}）：{_flat(item.get('text'), _NOW_FEED_TEXT_CAP)}"
+        f"（{_day(item)}）："
+        f"{_flat(drop_clock_lead(str(item.get('text') or '')), _NOW_FEED_TEXT_CAP)}"
         for item in items
     )
 
@@ -138,7 +143,7 @@ def format_topic_feed(items: list[dict[str, Any]]) -> str:
     return "\n".join(
         f"- [{item.get('id', '')}] @{_author(item).get('username', '')}"
         f"（{_author(item).get('displayName', '')}）: "
-        f"{_flat(item.get('text'), _TOPIC_FEED_TEXT_CAP)}"
+        f"{_flat(drop_clock_lead(str(item.get('text') or '')), _TOPIC_FEED_TEXT_CAP)}"
         for item in items
     )
 
@@ -414,7 +419,7 @@ def build_context(
         engaged_ids=engaged_post_ids(memory_text),
         today=today,
         today_post_count=posts_today(memory_text, today),
-        last_post=last_post_line(memory_text),
+        last_post=drop_clock_lead_in_memory_line(last_post_line(memory_text)),
         action_budget=budget,
     )
     sources = world.model_copy(deep=True) if world is not None else ActSources()

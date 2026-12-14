@@ -26,7 +26,9 @@ logger = logging.getLogger("swil_agent.act.round")
 # ── near-duplicate guard ─────────────────────────────────────────────────
 #
 # Before a post executes it is embedded and compared with the account's own
-# last `window` posts; at max cosine >= `threshold` the post is dropped.
+# last `window` posts; at max cosine >= `threshold` the post is dropped. It is
+# also dropped when its character bigrams overlap one of the account's newest
+# `DEFAULT_POST_LEXICAL_WINDOW` posts at `DEFAULT_POST_LEXICAL_THRESHOLD` or more.
 
 
 class Embedder(Protocol):
@@ -43,6 +45,17 @@ against. Mirrors `Settings.post_duplicate_window`; pinned equal by test."""
 DEFAULT_POST_DUPLICATE_THRESHOLD: Final = 0.92
 """Max cosine similarity at which a candidate post is dropped. Mirrors
 `Settings.post_duplicate_threshold`; pinned equal by test."""
+
+DEFAULT_POST_LEXICAL_WINDOW: Final = 3
+"""How many of the account's newest posts the lexical check reads."""
+
+DEFAULT_POST_LEXICAL_THRESHOLD: Final = 0.30
+"""Max character-bigram Jaccard at which a candidate post is dropped.
+
+The embedding guard misses an account that rewrites the same diary entry each
+round: on 2026-12-13 two grok accounts reached 0.35-0.46 against their own
+previous post while every claude account stayed at or below 0.21, and bge-m3
+put those pairs well under 0.92 (docs/13-observation-lab.md, 2026-12-14)."""
 
 MIN_COMPARISON_CORPUS: Final = 2
 """Fewer prior posts than this and `max_sim` is `None` (not computed), so a
@@ -78,6 +91,31 @@ def prior_post_texts(items: Sequence[dict[str, Any]]) -> list[str]:
         if isinstance(raw, str) and raw.strip():
             texts.append(raw)
     return texts
+
+
+def _bigrams(text: str) -> set[str]:
+    """Adjacent pairs of letters, digits and CJK characters; spacing and
+    punctuation are dropped so they cannot make two posts look alike."""
+    chars = "".join(ch for ch in text if ch.isalnum())
+    return {chars[i : i + 2] for i in range(len(chars) - 1)}
+
+
+def lexical_similarity(a: str, b: str) -> float:
+    """Character-bigram Jaccard of two texts, 0.0 when either has no bigram."""
+    left, right = _bigrams(a), _bigrams(b)
+    if not left or not right:
+        return 0.0
+    return len(left & right) / len(left | right)
+
+
+def max_lexical_similarity(candidate: str, prior_texts: Sequence[str]) -> float | None:
+    """The highest `lexical_similarity` against the newest
+    `DEFAULT_POST_LEXICAL_WINDOW` prior posts (API order, newest first), or
+    `None` with no prior post. Needs no embedder, so it runs during an outage."""
+    newest = list(prior_texts)[:DEFAULT_POST_LEXICAL_WINDOW]
+    if not newest:
+        return None
+    return max(lexical_similarity(candidate, text) for text in newest)
 
 
 def measure_act_similarity(
@@ -168,6 +206,8 @@ def _similarity_event(
         "threshold": threshold,
         "dropped": sim.dropped,
         "cardSim": sim.card_sim,
+        "lexicalSim": sim.lexical_sim,
+        "lexicalThreshold": DEFAULT_POST_LEXICAL_THRESHOLD,
     }
     if round_id is not None:
         metrics["roundId"] = round_id
@@ -208,11 +248,14 @@ def similarity_step(
     lab event.
 
     Returns `None` when there is nothing to measure (no embedder, no post).
-    `dropped` is true only for a computed `max_sim >= threshold`; a failed
-    fetch, a down embedder or too small a corpus fails open (`dropped`
-    false). A failed fetch still embeds `[candidate, card]` (S2 §4), so the
-    card similarity and the post's vector survive it. Never raises: any
-    unexpected error is logged and yields `None`, which also fails open.
+    `dropped` is true for a computed `max_sim >= threshold`, or for a
+    lexical overlap with one of the newest own posts at or above
+    `DEFAULT_POST_LEXICAL_THRESHOLD` (computed without the embedder, so it
+    still holds during an outage); a failed fetch or too small a corpus
+    fails open for the embedding check (`dropped` false). A failed fetch
+    still embeds `[candidate, card]` (S2 §4), so the card similarity and
+    the post's vector survive it. Never raises: any unexpected error is
+    logged and yields `None`, which also fails open.
     """
     try:
         if embedder is None:
@@ -247,12 +290,15 @@ def similarity_step(
             )
             return sim
 
+        priors = prior_post_texts(items)
         sim = measure_act_similarity(
             candidate_text=candidate,
             card_text=card,
-            prior_texts=prior_post_texts(items),
+            prior_texts=priors,
             embedder=embedder,
         )
+        lexical = max_lexical_similarity(candidate, priors)
+        sim = sim.model_copy(update={"lexical_sim": lexical})
         if not sim.embedder_ok:
             _warn_embedder_unreachable(persona.username)
         if sim.max_sim is not None and sim.max_sim >= threshold:
@@ -262,6 +308,15 @@ def similarity_step(
                 persona.username,
                 sim.max_sim,
                 threshold,
+            )
+        elif lexical is not None and lexical >= DEFAULT_POST_LEXICAL_THRESHOLD:
+            sim = sim.model_copy(update={"dropped": True})
+            logger.warning(
+                "act-similarity: %s — post dropped as a rewrite of a recent post "
+                "(lexical %.3f >= %s)",
+                persona.username,
+                lexical,
+                DEFAULT_POST_LEXICAL_THRESHOLD,
             )
         resources.lab_event(
             persona.username,
@@ -286,7 +341,12 @@ def similarity_step(
 
 
 def duplicate_veto_reason(sim: ActSimilarity, threshold: float) -> str:
-    return f"near-duplicate of a recent post (max_sim {sim.max_sim:.3f} >= {threshold})"
+    if sim.max_sim is not None and sim.max_sim >= threshold:
+        return f"near-duplicate of a recent post (max_sim {sim.max_sim:.3f} >= {threshold})"
+    return (
+        f"rewrite of a recent post (lexical {sim.lexical_sim or 0.0:.3f} "
+        f">= {DEFAULT_POST_LEXICAL_THRESHOLD})"
+    )
 
 
 def apply_duplicate_guard(

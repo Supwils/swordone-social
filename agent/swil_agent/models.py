@@ -323,10 +323,13 @@ class ActSimilarity(BaseModel):
     computed" (too small a corpus, or the embedder failed) and is never
     `0.0`; `embedder_ok` tells those two apart and is `False` only when an
     embed attempted for this measurement failed. `compared_against` is the
-    number of prior posts actually in the corpus. `dropped` is true only for
-    a computed `max_sim` at or above the threshold.
+    number of prior posts actually in the corpus. `dropped` is true for a
+    computed `max_sim` at or above the threshold, or a `lexical_sim` at or
+    above the lexical one.
 
     `card_sim` is cosine(candidate, card) (S2 §4), `None` when not computed.
+    `lexical_sim` is the max character-bigram Jaccard against the newest
+    prior posts, `None` with none; at or above its threshold it also drops.
     `vector` is the candidate's own embedding, kept so a landed post's vector
     can be filed without a second embed; it is excluded from dumps and the
     repr because it is 1024 floats meant for one endpoint only.
@@ -339,4 +342,5 @@ class ActSimilarity(BaseModel):
     embedder_ok: bool = True
     dropped: bool = False
     card_sim: float | None = None
+    lexical_sim: float | None = None
     vector: list[float] | None = Field(default=None, exclude=True, repr=False)

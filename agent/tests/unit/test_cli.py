@@ -1356,10 +1356,8 @@ def _assert_prompt_carries_one_clock_reading(prompt: str) -> None:
     lines = prompt.splitlines()
     stamped = [line for line in lines if line.startswith("**今日日期：** ")]
     assert len(stamped) == 1, prompt
-    reading = _real_datetime.strptime(
-        stamped[0].removeprefix("**今日日期：** "), "%Y年%m月%d日 %H:%M"
-    )
-    assert f"# 关联话题动态 ({reading:%Y-%m-%d %H:%M})" in lines, prompt
+    reading = _real_datetime.strptime(stamped[0].removeprefix("**今日日期：** "), "%Y年%m月%d日")
+    assert f"# 关联话题动态 ({reading:%Y-%m-%d})" in lines, prompt
     assert any(line.startswith(f"- 今天（{reading:%Y-%m-%d}）已发帖次数：") for line in lines), (
         prompt
     )
@@ -1404,7 +1402,7 @@ def test_cycle_feeds_the_planner_a_freshly_rendered_world_context(
     plan_prompt = backends[0].calls[0].user
     assert "NOW-MARKER-9137" not in plan_prompt
     assert "FEED-MARKER-4471" not in plan_prompt
-    assert "**今日日期：** 2026年09月27日 14:03" in plan_prompt
+    assert "**今日日期：** 2026年09月27日" in plan_prompt
     assert "**当前 Agent：** zenith" in plan_prompt.splitlines()
     assert "## #alpha" in plan_prompt
     assert "SEARCH-HIT-2208" in plan_prompt
@@ -1788,7 +1786,7 @@ def test_act_plans_against_todays_date_not_a_file_on_disk(
     assert result.exit_code == 0
     assert backend.last is not None
     assert "NOW-MARKER-5510" not in backend.last.user
-    assert "**今日日期：** 2026年09月27日 14:03" in backend.last.user
+    assert "**今日日期：** 2026年09月27日" in backend.last.user
     assert "**当前 Agent：** zenith" in backend.last.user.splitlines()
     # The follow-topics block reaches THIS command's prompt too. `act` and
     # `cycle` compose the world context independently, so a fix applied to

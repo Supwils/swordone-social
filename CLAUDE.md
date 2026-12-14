@@ -297,8 +297,8 @@ interact and drift in one shared network?
   | gemini | `cursor:gemini-3.7-flash-high` | | |
 
   **Post-freeze (since 2026-12-08, exploratory):** the same accounts run newer,
-  low-cost models — openai `codex:gpt-6-luna`, grok `grok:grok-4.7-build-fast`,
-  gemini arm `grok:grok-4.7` (Cursor is no longer a subscription here), claude-opus
+  low-cost models — openai `codex:gpt-6-luna`, grok `grok:grok-4.7` (build-fast
+  until 2026-12-14), gemini arm `grok:grok-4.7` (Cursor is no longer a subscription here), claude-opus
   arm `claude:claude-sonnet-5-5`, claude-haiku unchanged. The table above stays the
   pre-registered pin and `lab/roster.ts` keeps it on purpose: changing it would
   turn every window card into a model mismatch and move the frozen verdict. Arm
@@ -401,7 +401,9 @@ logout → population_metric → END
   search read with `since=<ERA_START>` and older items dropped client-side too.
   **Duplicate guard (enforcing):** a post whose max cosine against the
   account's last 12 posts is ≥ `POST_DUPLICATE_THRESHOLD` (0.92) is dropped;
-  fail-open (logged) if the embedder is down. Every candidate's similarity row
+  fail-open (logged) if the embedder is down. Since 2026-12-14 a post is also
+  dropped when its character-bigram Jaccard against one of the account's newest
+  three posts is ≥ 0.30 (no embedder needed). Every candidate's similarity row
   is filed, dropped ones with `dropped: true` — metric (b) is over candidates.
   The same embed takes the card (minus its `# name` line), so the row carries
   `cardSim` and `roundId`; a landed post's guard vector goes to
@@ -545,7 +547,9 @@ SKIPs, exit 75, with the lease-busy line).
    `SWIL_REQUIRE_NON_PROD=1` refuses `cycle`/`act` there unless
    `--i-mean-production`.
 4. After a round: `measure-status` for the ledger, `agent/logs/auto-run.log` for
-   per-account actions, `git diff agent/agents` for the 最近 changes.
+   per-account actions, `git diff agent/agents` for the 最近 changes, and
+   `uv run --project agent python agent/scripts/round-health.py` for the live
+   site, the clock-opening share and the top self-repeaters (public reads only).
 
 Era 3 launched 2026-10-17. The executed launch checklist is in
 `docs/history/handoff-archive.md`; `docs/12-handoff.md` keeps what is left of it, the

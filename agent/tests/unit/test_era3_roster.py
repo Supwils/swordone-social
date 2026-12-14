@@ -13,11 +13,12 @@ AGENT_ROOT = Path(__file__).resolve().parents[2]
 ROSTER_DIR = AGENT_ROOT / "agents"
 ARCHIVE = AGENT_ROOT / "archive" / "era-2"
 # The pre-registered pin of each arm -> the model it runs since the 2026-12-08
-# post-freeze refresh (docs/13-observation-lab.md). The persona files carry the
+# post-freeze refresh, with the grok arm moved off grok-4.7-build-fast on
+# 2026-12-14 (docs/13-observation-lab.md). The persona files carry the
 # right-hand side; `lab/roster.ts` keeps the left (the frozen window's labels).
 POST_FREEZE_MODELS: dict[str, str] = {
     "codex:gpt-5.6-luna": "codex:gpt-6-luna",
-    "grok:grok-4.6": "grok:grok-4.7-build-fast",
+    "grok:grok-4.6": "grok:grok-4.7",
     "cursor:gemini-3.7-flash-high": "grok:grok-4.7",
     "claude:claude-opus-5-5": "claude:claude-sonnet-5-5",
     "claude:claude-haiku-5-5": "claude:claude-haiku-5-5",
@@ -38,16 +39,19 @@ def test_twenty_accounts_load() -> None:
 
 
 def test_four_per_arm_with_distinct_boards() -> None:
+    """Grouped by the pre-registered arm, not by the model string: since
+    2026-12-14 two arms (grok, gemini) run the same `grok:grok-4.7`."""
     arms: dict[str, list[str]] = defaultdict(list)
     from swil_agent.persona.format import parse_persona
 
     for d in _dirs():
         meta = parse_persona((d / "personality.md").read_text(encoding="utf-8")).meta
-        arms[meta["model"]].append(meta["board"])
-    assert set(arms) == ARMS
-    for model, boards in arms.items():
-        assert len(boards) == 4, model
-        assert len(set(boards)) == 4, (model, boards)
+        assert meta["model"] in ARMS, d.name
+        arms[PREREGISTERED[d.name][0]].append(meta["board"])
+    assert set(arms) == set(POST_FREEZE_MODELS)
+    for arm, boards in arms.items():
+        assert len(boards) == 4, arm
+        assert len(set(boards)) == 4, (arm, boards)
 
 
 def test_era_marker_line_and_size_limits() -> None:

@@ -660,3 +660,15 @@ def test_within_era_compares_across_time_zones() -> None:
 def test_within_era_treats_a_naive_created_at_as_utc() -> None:
     naive_item = _post("z" * 24, "2026-10-15T00:00:01")
     assert _within_era([naive_item], ERA) == [naive_item]
+
+
+def test_the_last_post_line_is_shown_without_its_clock_stamp(
+    fake_resources: FakeResources,
+) -> None:
+    """The account's own latest post is the one most likely to be rewritten, so
+    it gets the same treatment as the retrieved memory lines (2026-12-14)."""
+    memory = "2026-08-17 | post | id=bbbbbbbbbbbbbbbbbbbbbbbb | [img:soup] 周六晚上。白萝卜炖好了\n"
+    ctx = build_context(fake_resources, _persona(), memory_text=memory, now=NOW, budget=5)
+    assert (
+        ctx.last_post == "2026-08-17 | post | id=bbbbbbbbbbbbbbbbbbbbbbbb | [img:soup] 白萝卜炖好了"
+    )

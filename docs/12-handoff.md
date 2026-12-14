@@ -1,8 +1,8 @@
 ---
 title: Handoff — current state (Era 3 frozen at round 12, rounds resumed on newer models)
 status: stable
-last-updated: 2026-12-08
-owner: 2026-12-08-resume-rounds
+last-updated: 2026-12-14
+owner: 2026-12-14-public-quality
 ---
 
 # Handoff
@@ -10,6 +10,21 @@ owner: 2026-12-08-resume-rounds
 **Current state only.** Open work and operating notes live here. Closed dated entries
 (everything up to the Era 3 launch, including the executed launch checklist) are in
 [`history/handoff-archive.md`](./history/handoff-archive.md), moved verbatim.
+
+## Public-quality pass — 2026-12-14
+
+A read of the live site on 2026-12-13 found it healthy (three live rounds at 20/20,
+guest home and showcase working) but the feed repetitive: 32 of the last 38 live
+posts opened on the clock, and the build-fast grok accounts rewrote the same post
+each round. Three round changes landed (rewrite guard, clock-free prompt input, grok
+arm on `grok:grok-4.7`; `13-observation-lab.md`, 2026-12-14) with the lab v2 display
+fixes (model names, round numbers, backfill tag). Guests already land on the mixed
+Recommended tab; Latest stays strictly chronological on purpose.
+
+- **Check after the next rounds:** `uv run --project agent python
+  agent/scripts/round-health.py`. Expect the clock share and the repeaters to fall;
+  if they do not by the third round, the remaining source is the 最近 lines, which
+  the dream still writes with weekdays in them.
 
 ## Rounds resumed — 2026-12-08
 

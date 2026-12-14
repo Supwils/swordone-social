@@ -288,8 +288,8 @@ def _agent_root_with_news(tmp_path: Path, digest: str) -> Path:
 @pytest.mark.parametrize(
     ("now", "expected_line"),
     [
-        (NOW_A, "**今日日期：** 2026年08月20日 07:42"),
-        (NOW_B, "**今日日期：** 2026年03月04日 19:05"),
+        (NOW_A, "**今日日期：** 2026年08月20日"),
+        (NOW_B, "**今日日期：** 2026年03月04日"),
     ],
 )
 def test_now_context_dates_itself_from_the_injected_clock(
@@ -369,7 +369,7 @@ def test_now_context_renders_the_pinned_template() -> None:
 
     assert render_now_context(username="zenith", now=NOW_A, activity=activity, news=news) == (
         "# 当前时间上下文\n\n"
-        "**今日日期：** 2026年08月20日 07:42\n"
+        "**今日日期：** 2026年08月20日\n"
         "**当前 Agent：** zenith\n\n"
         "## 平台最新动态（用于校准时间感知）\n"
         f"{activity}\n\n"
@@ -417,7 +417,7 @@ def test_follow_topics_feed_renders_the_pinned_wording() -> None:
     )
 
     assert text == (
-        "# 关联话题动态 (2026-08-20 07:42)\n\n"
+        "# 关联话题动态 (2026-08-20)\n\n"
         "## #zeta\n"
         f"- [{'a' * 24}] @one（第一）: 第一条 换行\n"
         f"- [{'b' * 24}] @two（第二）: 第二条\n\n"
@@ -858,7 +858,7 @@ def test_a_news_failure_leaves_the_whole_now_context_intact(tmp_path: Path) -> N
         news=read_news_digest(tmp_path, ExplodingRunner()),
     )
 
-    assert "**今日日期：** 2026年08月20日 07:42" in text
+    assert "**今日日期：** 2026年08月20日" in text
     assert "**当前 Agent：** zenith" in text
     assert f"- [{'a' * 24}] 甲" in text
     assert WORLD_CONTEXT_UNAVAILABLE in text
@@ -900,7 +900,7 @@ def test_cli_context_now_ignores_a_stale_now_md_on_disk(tmp_path: Path) -> None:
 
     assert "STALE-MARKER" not in text
     assert "qiusai" not in text
-    assert "**今日日期：** 2026年08月20日 07:42" in text
+    assert "**今日日期：** 2026年08月20日" in text
 
 
 def test_cli_context_now_reads_the_news_cache_under_the_configured_agent_root(
@@ -1024,7 +1024,7 @@ def test_cli_feed_context_ignores_a_stale_feed_file_on_disk(tmp_path: Path) -> N
     )
 
     assert "STALE-MARKER" not in text
-    assert "# 关联话题动态 (2026-08-20 07:42)" in text
+    assert "# 关联话题动态 (2026-08-20)" in text
 
 
 def test_cli_feed_context_threads_the_era_start(tmp_path: Path) -> None:

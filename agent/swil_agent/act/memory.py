@@ -12,6 +12,8 @@ from __future__ import annotations
 import re
 from collections.abc import Sequence
 
+from swil_agent.analysis.opening import drop_clock_lead_in_memory_line
+
 _DATED = re.compile(r"^\d{4}-\d{2}-\d{2}")
 _POST_LINE = re.compile(r"\| post \|")
 
@@ -71,7 +73,7 @@ def retrieve_memory(
             take(idx)
 
     picked.sort()
-    return "\n".join(lines[i] for i in picked)
+    return "\n".join(drop_clock_lead_in_memory_line(lines[i]) for i in picked)
 
 
 def _needles(board: str, counterparties: Sequence[str]) -> tuple[str, ...]:

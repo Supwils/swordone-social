@@ -31,9 +31,13 @@ from swil_agent.act.round import execute_step
 from swil_agent.act.similarity import (
     DEFAULT_POST_DUPLICATE_THRESHOLD,
     DEFAULT_POST_DUPLICATE_WINDOW,
+    DEFAULT_POST_LEXICAL_THRESHOLD,
+    DEFAULT_POST_LEXICAL_WINDOW,
     MIN_COMPARISON_CORPUS,
     apply_duplicate_guard,
     candidate_post_text,
+    lexical_similarity,
+    max_lexical_similarity,
     measure_act_similarity,
     prior_post_texts,
     similarity_step,
@@ -67,7 +71,9 @@ the username, not the folder -- a fixture where the two matched would make
 """
 
 CANDIDATE = "流动性回来了，但只在开盘的前十分钟"
-NEAR = "流动性只在开盘的前十分钟回来"
+NEAR = "早盘头一刻钟成交活跃，过后又冷清"
+"""Close in meaning, far in wording: the embedding guard is under test, so
+NEAR must stay below the lexical threshold against CANDIDATE."""
 FAR = "周末读完了那本讲铁路调度的书"
 FEED = "别人的帖子：宏观叙事又变了"
 FEED_TWO = "别人的帖子：又一轮加息预期"
@@ -580,6 +586,7 @@ def test_an_unreachable_embedder_records_no_number_and_says_so() -> None:
     assert sim.embedder_ok is False
     assert sim.compared_against == 2
     assert sim.card_sim is None
+    assert sim.lexical_sim is None
     assert sim.vector is None
 
 
@@ -744,6 +751,8 @@ def test_the_lab_events_metrics_are_flat_scalars(tmp_path: Path) -> None:
         "threshold",
         "dropped",
         "cardSim",
+        "lexicalSim",
+        "lexicalThreshold",
         "roundId",
     }
     assert event.metrics["roundId"] == ROUND_ID
@@ -1391,3 +1400,69 @@ def test_a_fetch_failure_with_the_embedder_down_warns_about_the_embedder_too(
     assert event.reason == "could not fetch prior posts"
     assert event.metrics["embedderOk"] is False
     assert step.missing_post_vector is True
+
+
+# ── the lexical guard ────────────────────────────────────────────────────
+
+REWRITE = "流动性回来了，可惜只在开盘前十分钟"
+"""A reworded CANDIDATE: most character pairs shared, the embedder told 0.80."""
+
+
+def test_the_fixtures_sit_on_the_intended_sides_of_the_lexical_threshold() -> None:
+    assert lexical_similarity(CANDIDATE, REWRITE) >= DEFAULT_POST_LEXICAL_THRESHOLD
+    assert lexical_similarity(CANDIDATE, NEAR) < DEFAULT_POST_LEXICAL_THRESHOLD
+    assert lexical_similarity(CANDIDATE, FAR) < DEFAULT_POST_LEXICAL_THRESHOLD
+
+
+def test_lexical_similarity_ignores_spacing_and_punctuation() -> None:
+    assert lexical_similarity("葱还是干的，继续晾。", "葱 还是干的 继续晾") == 1.0
+    assert lexical_similarity("", "anything") == 0.0
+    assert lexical_similarity("。。", "！！") == 0.0
+
+
+def test_a_rewritten_post_is_dropped_even_when_the_embedder_calls_it_distinct(
+    tmp_path: Path,
+) -> None:
+    resources = TracingResources()
+    resources.user_post_items = _own_posts(REWRITE, FAR)
+    vectors = {CANDIDATE: [1.0], REWRITE: [0.80], FAR: [0.3], CARD: [0.1]}
+
+    step = _run_execute(tmp_path, resources=resources, embedder=RecordingEmbedder(vectors))
+
+    assert resources.created_posts == []
+    assert step.vetoed[0].reason.startswith("rewrite of a recent post (lexical ")
+    event = _similarity_events(resources)[0]
+    assert event.metrics["maxSim"] == pytest.approx(0.80)
+    assert event.metrics["lexicalSim"] >= DEFAULT_POST_LEXICAL_THRESHOLD
+    assert event.metrics["lexicalThreshold"] == DEFAULT_POST_LEXICAL_THRESHOLD
+    assert event.metrics["dropped"] is True
+
+
+def test_the_lexical_guard_holds_during_an_embedder_outage(tmp_path: Path) -> None:
+    resources = TracingResources()
+    resources.user_post_items = _own_posts(REWRITE, FAR)
+
+    step = _run_execute(tmp_path, resources=resources, embedder=RecordingEmbedder(fails=True))
+
+    assert resources.created_posts == []
+    assert len(step.vetoed) == 1
+    assert _similarity_events(resources)[0].metrics["maxSim"] is None
+
+
+def test_the_lexical_check_reads_only_the_newest_posts() -> None:
+    older = [FAR] * DEFAULT_POST_LEXICAL_WINDOW
+    assert max_lexical_similarity(CANDIDATE, [*older, REWRITE]) < DEFAULT_POST_LEXICAL_THRESHOLD
+    assert max_lexical_similarity(CANDIDATE, [REWRITE, *older]) >= DEFAULT_POST_LEXICAL_THRESHOLD
+    assert max_lexical_similarity(CANDIDATE, []) is None
+
+
+def test_a_distinct_post_records_its_lexical_number_and_lands(tmp_path: Path) -> None:
+    resources = TracingResources()
+    resources.user_post_items = _own_posts(NEAR, FAR)
+
+    _run_execute(tmp_path, resources=resources, embedder=RecordingEmbedder(DISTINCT))
+
+    assert [p.text for p in resources.created_posts] == [CANDIDATE]
+    lexical = _similarity_events(resources)[0].metrics["lexicalSim"]
+    assert isinstance(lexical, float)
+    assert lexical < DEFAULT_POST_LEXICAL_THRESHOLD

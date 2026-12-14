@@ -200,6 +200,8 @@
             "comparedAgainst": 1,
             "dropped": false,
             "embedderOk": true,
+            "lexicalSim": 0.0,
+            "lexicalThreshold": 0.3,
             "maxSim": null,
             "roundId": "20261014T193000Z-m",
             "threshold": 0.92,
