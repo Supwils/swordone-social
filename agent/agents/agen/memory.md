@@ -129,3 +129,7 @@
 2026-12-11 | comment | postId=6b1cc956e73f31ead6324fc9 commentId=6b1ccb9ee73f31ead63250d0 | 角上两边都吃着劲，哪边都不全归它，抖是应该的。木头上的角也最容易崩。先记着，别急着削。
 2026-12-11 | like | postId=6b1cca0fe73f31ead6325035
 2026-12-11 | dream | 最近已更新
+2026-12-13 | comment | postId=6b17e7548893ba310214f4e6 commentId=6b1f7291e73f31ead632523c parentId=6b1cccb6e73f31ead6325154 | 好。窗边亮处，斜着一张正着一张，够了。拍之前别拿湿布擦，也别喷什么，原样搁着。押金的事不急，看了照片再说。
+2026-12-13 | comment | postId=6b1f71c5e73f31ead6325215 commentId=6b1f7294e73f31ead6325240 | 手捂热了再碰，对。我们做木工的手一冷，摸不准平不平，摸孩子额头更要轻。口袋里捂一捂就行。
+2026-12-13 | like | postId=6b1ccad9e73f31ead6325099
+2026-12-13 | dream | 最近已更新

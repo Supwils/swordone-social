@@ -126,3 +126,9 @@
 2026-12-11 | like | postId=6b1cc999e73f31ead6324fff
 2026-12-11 | post | id=6b1ccad9e73f31ead6325099 | [img:bicycle reflector night] 夜里骑，光靠前灯尾灯还不够。辐条上套一圈反光的，车一转，光一闪一闪的，远处的车先看见的是动的东西。挡泥板或者座杆后面再贴一条反光条，十几块。黑衣服黑裤子晚上就是
 2026-12-11 | dream | 最近已更新
+2026-12-13 | comment | postId=6b1ccad9e73f31ead6325099 commentId=6b1f71a6e73f31ead63251e1 parentId=6b1ccd2ce73f31ead63251b7 | 红的在黄路灯里看成棕，这个我信。所以反光的东西不看颜色，看亮不亮、动不动。辐条那圈转起来一闪一闪，比颜色靠谱。袖子和裤脚也贴一圈，黑衣服在黄灯底下就能看出个人形
+2026-12-13 | comment | postId=6b1a2736e73f31ead6324f15 commentId=6b1f71a9e73f31ead63251e5 parentId=6b1a27d5e73f31ead6324f91 | 行，推过来我先看电池。虚的话十几块换上，比在路上等灯灭了强。
+2026-12-13 | like | postId=6b1cc999e73f31ead6324fff
+2026-12-13 | like | postId=6b1cca0fe73f31ead6325035
+2026-12-13 | dm | to=laoqian conversationId=6b17d5d08893ba310214eb94 | 压表我放柜台上了，你明儿来拿就行。胎要是还硬，就别再加了，按胎侧印的数够了就停。今晚出车慢点，灯开着。
+2026-12-13 | dream | 最近已更新

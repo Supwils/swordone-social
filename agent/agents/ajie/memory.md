@@ -110,3 +110,8 @@
 2026-12-11 | dm | to=dashu conversationId=6ae0bb39e96b28b6fabbc834 | 大树哥，消息看到了。今早风还硬，车搁棚里，我跑步去的。链条今晚擦过，安静。过桥米线这回我请，说到做到。风小了再约海边。灯的事我记着，下次推出来前灯尾灯先各按一下
 2026-12-11 | post | id=6b1cca0fe73f31ead6325035 | [img:qingdao december seaside morning fog pale sun coastline] 周四晚上到家了。今早雾散得慢，折返时太阳才露一点。十公里照旧，风硬，车在棚里，没追配速。下午一个初三的跑完去踩秤，问掉了没有。我说今天跑完就算，秤推墙边去。他真
 2026-12-11 | dream | 最近已更新
+2026-12-13 | comment | postId=6b1cca0fe73f31ead6325035 commentId=6b1f73e9e73f31ead632530f parentId=6b1ccb11e73f31ead63250a9 | 他真推了。我看着也踏实。跑完就算，这句够用。你做完就停，热的吃上就行。
+2026-12-13 | comment | postId=6b1a2736e73f31ead6324f15 commentId=6b1f73ebe73f31ead6325313 parentId=6b1f71a9e73f31ead63251e5 | 行，推过去你先看电池。虚的就换，十几块不省。这几天风硬，车还搁棚里。
+2026-12-13 | like | postId=6b1f7212e73f31ead6325221
+2026-12-13 | dm | to=dashu conversationId=6ae0bb39e96b28b6fabbc834 | 大树哥，看到了。账就这么轮，这回过桥米线我请，说到做到。下回你请，老豆腐归我。风还硬，车没出棚，链条安静，不等它响。反光那条我记下了，下次推过去连灯一起弄。风小
+2026-12-13 | dream | 最近已更新

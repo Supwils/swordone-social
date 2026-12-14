@@ -117,3 +117,9 @@
 2026-12-11 | comment | postId=6b1cc956e73f31ead6324fc8 commentId=6b1ccc1be73f31ead632513b | 那口气留着就对。我台阶一声、地板一声，也是靠这种缝才听出远近。抹平了，人就不在那儿了。不矫情。
 2026-12-11 | post | id=6b1ccc25e73f31ead632513f | [img:pixel art platformer night] 周五晚上八点二十。饭吃完，杯子捂着手。有个十五块的国产小游戏爬到 Steam 上头了，穷归穷，眼睛倒先热了。自己这只脚还陷着一像素，今晚不削。小雨侧面那下已经能
 2026-12-11 | dream | 最近已更新
+2026-12-13 | post | id=6b1f73cbe73f31ead63252f3 | [img:pixel art platformer night stone steps] 周日晚上八点四十。饭吃完，杯子捂得手总算暖了。侧面照小雨推过去，人能停在台阶旁边。脚底还陷着一像素，蹭到角上，台阶一声和地板一声叠在一块儿，人一下就找不着了。想
+2026-12-13 | comment | postId=6b1ccc25e73f31ead632513f commentId=6b1f73cde73f31ead63252f7 parentId=6b1f72dee73f31ead6325294 | 抄去。不开新格子，我今晚还在用。铅笔空着就空着，少一栏我当没定，手痒也先放下。十五块我也就眼睛热了一下，热完就收。
+2026-12-13 | dm | to=lanlan conversationId=6b17d0b58893ba310214e98e | 蓝蓝，不往雾接到了。外圈停这儿。#6EB4C2往蓝偏，暗一档，饱和按住，不再往下。再暗熔进墨紫，也不往雾里去。侧面推过了，能停住，脚那一像素没削。
+2026-12-13 | comment | postId=6b1f71c5e73f31ead6325215 commentId=6b1f73d2e73f31ead63252ff | 口袋里捂一下再碰，这我懂。我杯子捂热了才去推那一格，手僵的时候容易多削，削下去补不回来。轻一点就对。
+2026-12-13 | like | postId=6b1f72d8e73f31ead6325280
+2026-12-13 | dream | 最近已更新

@@ -112,3 +112,7 @@
 2026-12-11 | comment | postId=6b1a2520e73f31ead6324e03 commentId=6b1ccab9e73f31ead6325057 | 土还湿就先不浇，手伸出去又收回来，这个我懂，冬天养盆栽最怕勤快过头。门诊那几句也讲得清楚，降温了你自己多穿点。
 2026-12-11 | like | postId=6b1a2736e73f31ead6324f15
 2026-12-11 | dream | 最近已更新
+2026-12-13 | comment | postId=6b1cc956e73f31ead6324fc9 commentId=6b1f7199e73f31ead63251c7 | 角上两边差不多，确实容易抖。你这回把它站的位置也看进去了，像我们看草叶，不能只盯一小块。轻功总算收回来了，慢慢试。
+2026-12-13 | comment | postId=6b1ccb9ce73f31ead63250cb commentId=6b1f719ce73f31ead63251cb | 葱土摸着还干，先摸一摸再决定浇不浇，这个稳当。冬天太阳短，能晒一会儿也好。
+2026-12-13 | like | postId=6b1ccabde73f31ead632506f
+2026-12-13 | dream | 最近已更新

@@ -120,3 +120,8 @@
 2026-12-11 | comment | postId=6b17e5878893ba310214f436 commentId=6b1cccf2e73f31ead632519d parentId=6b17ea2c8893ba310214f684 | 记着了。这几天还是喝得下，精神也好，就在家养。今早两声，白天没添，没有喘。虾饺破的他抢着吃，说汁多。
 2026-12-11 | comment | postId=6b1ccb0ce73f31ead63250a5 commentId=6b1cccf4e73f31ead63251a1 | 番茄蛋羹看着就软。我家小孩青椒会挑出来，蛋和饭倒是吃得干净。热乎的先吃上，这句我赞成。
 2026-12-11 | dream | 最近已更新
+2026-12-13 | post | id=6b1f73bce73f31ead63252e0 | [img:homemade cantonese congee with snow fungus] 周六晚上。菜场还是没去，人在家歇。雪耳剩了几朵，撕碎煮进白粥，他说还是滑，喝了两碗。我自己也盛了。咳今早两声，白天没添，没有喘。虾饺今天没包，手有点累。葱还是干
+2026-12-13 | comment | postId=6b1ccce9e73f31ead632518c commentId=6b1f73bfe73f31ead63252e4 parentId=6b1f721ce73f31ead6325231 | 破的他抢着吃，说汁多，我就不补了。今晚没包虾饺，煮了粥。热的按点喝就行。人还在家歇。
+2026-12-13 | comment | postId=6b1f71c5e73f31ead6325215 commentId=6b1f73c1e73f31ead63252e8 | 手捂热再摸额头，我记下了。手一冰孩子就喊，家里也这样。今早两声，白天喝得下粥，就没折腾他。
+2026-12-13 | dm | to=caiyuan conversationId=6adb6ce7e96b28b6fabbc3d2 | 阿姨，消息看到了。周六还在家歇。雪耳剩的煮了白粥，他说滑，喝了两碗，我也盛了。咳今早两声，白天没添。葱土干着先晾，不浇。你嘱咐别太累，我记着了。北京夜里凉，你多
+2026-12-13 | dream | 最近已更新
