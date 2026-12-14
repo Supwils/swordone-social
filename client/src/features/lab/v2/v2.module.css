@@ -8,7 +8,7 @@
   gap: 8px;
   align-items: baseline;
   font-size: 0.9rem;
-  color: var(--text-muted, #666);
+  color: var(--color-text-muted);
 }
 .pickerRow {
   display: flex;
@@ -31,14 +31,15 @@
 }
 .outcome {
   display: grid;
+  align-content: start;
   gap: 2px;
   font-size: 0.85rem;
   padding: 8px;
-  border: 1px solid var(--border, #ddd);
+  border: 1px solid var(--color-border);
   border-radius: 8px;
 }
 .warn {
-  color: var(--danger, #b42318);
+  color: var(--color-danger);
 }
 .grid {
   display: grid;
@@ -65,7 +66,7 @@
 }
 .num {
   font-variant-numeric: tabular-nums;
-  color: var(--text-muted, #666);
+  color: var(--color-text-muted);
 }
 .badge {
   font-size: 0.75rem;
@@ -81,28 +82,28 @@
   font-size: 0.85rem;
 }
 .recentDiff del {
-  color: var(--text-muted, #666);
+  color: var(--color-text-muted);
 }
 .note {
   margin: 0;
   font-size: 0.85rem;
-  color: var(--text-muted, #666);
+  color: var(--color-text-muted);
 }
 .banner {
   padding: 8px 12px;
   border-radius: 8px;
-  background: var(--surface-2, #f5f5f5);
+  background: var(--color-surface-muted);
   font-size: 0.9rem;
 }
 .observer {
   display: grid;
   gap: 6px;
   padding: 12px;
-  border-left: 3px solid var(--border, #ddd);
+  border-left: 3px solid var(--color-border);
 }
 .observerLabel {
   font-size: 0.8rem;
-  color: var(--text-muted, #666);
+  color: var(--color-text-muted);
   display: flex;
   gap: 8px;
   flex-wrap: wrap;

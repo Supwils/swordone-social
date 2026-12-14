@@ -108,6 +108,26 @@ describe('GET /api/v1/agents/rounds', () => {
     const list = expectContract(RoundsListDTOSchema, envelopeData(res.body));
     expect(list.rounds.map((r) => r.roundId)).toEqual([ROUND, OLD]);
     expect(list.rounds[0]).toMatchObject({ kind: 'sweep', cards: 2, posts: 1, failures: 1 });
+    // Sweeps are numbered oldest first; neither seeded round is a backfill.
+    expect(list.rounds.map((r) => [r.number, r.backfill])).toEqual([
+      [2, null],
+      [1, null],
+    ]);
+  });
+
+  it('marks a backfilled round and numbers past a manual round', async () => {
+    const ids = await roster();
+    await seedCard(ids.xiaoman, 'xiaoman', OLD, at('2026-10-15T06:30:00Z'));
+    await seedCard(ids.xiaoman, 'xiaoman', '20261016T060000Z-m', at('2026-10-16T06:30:00Z'));
+    await seedCard(ids.xiaoman, 'xiaoman', '20261204T040025Z-r', at('2026-12-04T04:10:00Z'));
+
+    const res = await request(createApp()).get('/api/v1/agents/rounds');
+    const list = expectContract(RoundsListDTOSchema, envelopeData(res.body));
+    expect(list.rounds.map((r) => [r.roundId, r.number, r.backfill])).toEqual([
+      ['20261204T040025Z-r', 2, { ranOn: '2026-12-08' }],
+      ['20261016T060000Z-m', null, null],
+      [OLD, 1, null],
+    ]);
   });
 });
 

@@ -2,8 +2,9 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import i18n from '@/i18n';
+import { formatAbsolute } from '@/lib/formatDate';
 import { RoundDigest } from './RoundDigest';
-import { MANUAL_ID, makeDigest, SWEEP_ID } from './testFixtures';
+import { MANUAL_ID, makeDigest, makeRounds, SWEEP_ID } from './testFixtures';
 
 afterEach(async () => {
   cleanup();
@@ -29,9 +30,68 @@ describe('RoundDigest', () => {
     const grok = screen.getByTestId('outcome-grok');
     expect(within(grok).getByText('1 failed')).toBeTruthy();
     expect(within(grok).getByText('1 missing')).toBeTruthy();
+    const opus = screen.getByTestId('outcome-claude-opus');
+    expect(within(opus).getByText('Model: claude-sonnet-5-5')).toBeTruthy();
     expect(
-      within(screen.getByTestId('outcome-claude-opus')).getByText('1 model mismatch'),
+      within(opus).getByText('1 cycle off the pre-registered model (exploratory)'),
     ).toBeTruthy();
+    expect(within(haiku).getByText('Model: claude-haiku-5-5')).toBeTruthy();
+    expect(within(haiku).queryByText(/pre-registered/)).toBeNull();
+    // An arm with no cards names no model.
+    expect(within(screen.getByTestId('outcome-openai')).queryByText(/Model:/)).toBeNull();
+  });
+
+  it('titles a listed round by number and local time, keeping the id on a line below', () => {
+    render(
+      <MemoryRouter>
+        <RoundDigest digest={makeDigest()} listItem={{ ...makeRounds().rounds[1], number: 25 }} />
+      </MemoryRouter>,
+    );
+    expect(
+      screen.getByRole('heading', {
+        name: `Round 25 · ${formatAbsolute('2026-10-17T06:20:00.000Z')}`,
+      }),
+    ).toBeTruthy();
+    expect(screen.getByText(`round id ${SWEEP_ID}`)).toBeTruthy();
+  });
+
+  it('says a backfilled round ran late, and is silent for a round that did not', () => {
+    const { rerender } = renderDigest(makeDigest({ backfill: { ranOn: '2026-12-08' } }));
+    expect(screen.getByRole('note').textContent).toBe(
+      `Backfilled round. It stands in for ${formatAbsolute('2026-10-17T06:20:00.000Z')}, but it ran late, on 2026-12-08, back to back with the other missed rounds under a shifted clock. Real time between it and its neighbours was minutes, not two days.`,
+    );
+    rerender(
+      <MemoryRouter>
+        <RoundDigest digest={makeDigest()} />
+      </MemoryRouter>,
+    );
+    expect(screen.queryByRole('note')).toBeNull();
+  });
+
+  it('labels a dream by the model family that ran when its arm was off its pin', () => {
+    const base = makeDigest();
+    renderDigest(
+      makeDigest({
+        changes: {
+          ...base.changes,
+          dreams: [
+            ...base.changes.dreams,
+            {
+              username: 'agen',
+              arm: 'claude-opus',
+              capturedAt: '2026-10-17T06:50:00.000Z',
+              driftFromAnchor: 0.1,
+              driftFromPrev: 0.03,
+            },
+          ],
+        },
+      }),
+    );
+    const dreams = within(screen.getByTestId('dreams'));
+    expect(dreams.getByText(/Claude Sonnet/)).toBeTruthy();
+    expect(dreams.queryByText(/Claude Opus/)).toBeNull();
+    // An arm on its pin keeps its arm name.
+    expect(dreams.getByText(/Claude Haiku/)).toBeTruthy();
   });
 
   it('links highlights to the post and the author', () => {

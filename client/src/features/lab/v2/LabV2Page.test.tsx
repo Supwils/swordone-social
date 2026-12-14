@@ -5,6 +5,7 @@ import { MemoryRouter, useLocation } from 'react-router-dom';
 import '@/i18n';
 import { makeLabAgent } from '@/test/fixtures';
 import { seededReport } from '@/features/lab/metrics/testFixtures';
+import { formatAbsolute } from '@/lib/formatDate';
 
 vi.mock('@/features/lab/api', () => ({
   listRounds: vi.fn(),
@@ -46,9 +47,9 @@ import * as api from '@/features/lab/api';
 import LabV2Page from './LabV2Page';
 import { MANUAL_ID, makeDigest, makeRounds, SWEEP_ID } from './testFixtures';
 
-/** The sweep's heading carries its ordinal; the manual round has none. */
-const SWEEP_TITLE = `Round 1 · ${SWEEP_ID}`;
-const MANUAL_TITLE = `Round ${MANUAL_ID}`;
+/** A listed round is titled by its running number (none for manual) and local start time. */
+const SWEEP_TITLE = `Round 1 · ${formatAbsolute('2026-10-17T06:20:00.000Z')}`;
+const MANUAL_TITLE = `Manual run · ${formatAbsolute('2026-10-17T06:20:00.000Z')}`;
 
 function Probe() {
   const loc = useLocation();

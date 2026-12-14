@@ -44,8 +44,12 @@ describe('ExperimentStrip', () => {
         now={Date.parse('2026-10-18T00:00:00Z')}
       />,
     );
-    expect(screen.getByText('window frozen at round 12')).toBeTruthy();
+    expect(screen.getByText('12 rounds completed')).toBeTruthy();
+    expect(
+      screen.getByText('comparison window frozen at round 12; later rounds are exploratory'),
+    ).toBeTruthy();
     expect(screen.queryByText(/provisional/)).toBeNull();
+    expect(screen.queryByText(/\/ 12/)).toBeNull();
   });
 
   it('shows no ETA and no due note once the window is frozen (rounds are paused)', () => {
@@ -57,7 +61,7 @@ describe('ExperimentStrip', () => {
         now={Date.parse('2026-12-02T00:00:00Z')}
       />,
     );
-    expect(screen.getByText('window frozen at round 12')).toBeTruthy();
+    expect(screen.getByText(/comparison window frozen at round 12/)).toBeTruthy();
     expect(screen.queryByText(/next round/)).toBeNull();
     rerender(
       <ExperimentStrip

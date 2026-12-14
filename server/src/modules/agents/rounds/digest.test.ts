@@ -553,7 +553,68 @@ describe('digest hash', () => {
     const moved = buildDigest(input({ posts: [post('xiaoman', 'p1', 0.8)] }));
     expect(one.digestHash).toBe(two.digestHash);
     expect(one.digestHash).not.toBe(moved.digestHash);
-    const { digestHash, ...body } = one;
+    const { digestHash, armModels: _models, backfill: _backfill, ...body } = one;
     expect(digestHashOf(body)).toBe(digestHash);
+  });
+
+  it('leaves armModels and backfill out: notes filed before they existed stay fresh', () => {
+    const plain = buildDigest(input({ cards: [card('xiaoman')] }));
+    const labelled = buildDigest(
+      input({
+        cards: [
+          card('xiaoman', {
+            metrics: {
+              kind: 'cycle_run',
+              roundId: ROUND,
+              attempted: 2,
+              landed: 1,
+              dreamAccepted: true,
+              backend: 'claude',
+              model: 'claude-haiku-5-5',
+            },
+          }),
+        ],
+      }),
+    );
+    expect(labelled.armModels['claude-haiku']).toEqual(['claude:claude-haiku-5-5']);
+    expect(labelled.digestHash).toBe(plain.digestHash);
+  });
+});
+
+describe('reading context', () => {
+  const ran = (username: string, backend: unknown, model: unknown) =>
+    card(username, {
+      metrics: { kind: 'cycle_run', roundId: ROUND, attempted: 1, landed: 1, backend, model },
+    });
+
+  it('armModels: distinct backend:model per arm, sorted; empty for an arm with no cards', () => {
+    const d = buildDigest(
+      input({
+        cards: [
+          ran('agen', 'claude', 'claude-sonnet-5-5'),
+          ran('maike', 'claude', 'claude-sonnet-5-5'),
+          ran('awen', 'grok', 'grok-4.7-build-fast'),
+          ran('xiaolin', 'grok', 'grok-4.6'),
+          ran('zhenxian', 'codex', ''),
+          ran('id-nobody', 'claude', 'x'),
+        ],
+      }),
+    );
+    expect(d.armModels['claude-opus']).toEqual(['claude:claude-sonnet-5-5']);
+    expect(d.armModels.grok).toEqual(['grok:grok-4.6', 'grok:grok-4.7-build-fast']);
+    expect(d.armModels.openai).toEqual(['codex']);
+    expect(d.armModels.gemini).toEqual([]);
+    expectContract(RoundDigestDTOSchema, { ...d, observation: null });
+  });
+
+  it('armModels skips cards without a string backend or model', () => {
+    const d = buildDigest(input({ cards: [ran('agen', null, 'm'), ran('maike', 'claude', 7)] }));
+    expect(d.armModels['claude-opus']).toEqual([]);
+  });
+
+  it('backfill: set for the rounds run late on 2026-12-08, null otherwise', () => {
+    expect(buildDigest(input()).backfill).toBeNull();
+    const late: RoundDTO = { ...SWEEP, roundId: '20261204T040025Z-r' };
+    expect(buildDigest(input({ round: late })).backfill).toEqual({ ranOn: '2026-12-08' });
   });
 });

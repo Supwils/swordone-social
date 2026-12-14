@@ -9,17 +9,22 @@ import { armIdSchema, armRecord } from './era';
 
 const roundKind = z.enum(['sweep', 'manual']);
 
+/** A round run late with a skewed clock (`lab/backfill.ts`): the real day it ran. */
+const backfillSchema = z.object({ ranOn: z.string() }).strict();
+
 const RoundListItemSchema = z
   .object({
     roundId: z.string(),
     kind: roundKind,
     startedAt: z.string(),
     ordinal: z.number().nullable(), // sweep ordinal in the confirmatory window
+    number: z.number().nullable(), // 1-based among every sweep, oldest first; null for manual
     completed: z.boolean(),
     cards: z.number(),
     posts: z.number(), // active public posts with a vector
     failures: z.number(),
     hasObservation: z.boolean(),
+    backfill: backfillSchema.nullable(),
   })
   .strict();
 export type RoundListItem = z.infer<typeof RoundListItemSchema>;
@@ -144,6 +149,11 @@ export const RoundDigestDTOSchema = z
         ),
       })
       .strict(),
+    // Reading context, outside `digestHash` (adding them left stored notes fresh):
+    // the distinct `backend:model` each arm's cards ran on (the pinned model before
+    // the freeze, the exploratory one after), and the backfill the round belongs to.
+    armModels: armRecord(z.array(z.string())),
+    backfill: backfillSchema.nullable(),
     digestHash: z.string().regex(/^[0-9a-f]{64}$/),
     observation: observationSchema.nullable(),
   })

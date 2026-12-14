@@ -1,6 +1,7 @@
 /**
  * One line above the digest: completed rounds, the next round's ETA, the provisional rule.
- * Once the window is frozen the rounds are paused, so no ETA is shown.
+ * Once the window is frozen no ETA is shown, and the count stands alone ("25 rounds completed"):
+ * "25 / 12" read as a fraction. Rounds after the freeze are exploratory and the strip says so.
  */
 import { useTranslation } from 'react-i18next';
 import type { ArmsReportDTO, RoundListItem } from '@/features/lab/types';
@@ -28,7 +29,9 @@ export function ExperimentStrip({
   return (
     <p className={s.strip}>
       <span>
-        {t('lab.v2.strip.rounds', { done: report.completedRounds, target: report.targetRounds })}
+        {frozen
+          ? t('lab.v2.strip.roundsFrozen', { done: report.completedRounds })
+          : t('lab.v2.strip.rounds', { done: report.completedRounds, target: report.targetRounds })}
       </span>
       {eta !== null && (
         <span>
@@ -37,7 +40,7 @@ export function ExperimentStrip({
       )}
       <span>
         {frozen
-          ? t('lab.v2.strip.frozen', { target: report.targetRounds })
+          ? t('lab.v2.strip.frozenExploratory', { target: report.targetRounds })
           : t('lab.v2.strip.provisional', { target: report.targetRounds })}
       </span>
     </p>

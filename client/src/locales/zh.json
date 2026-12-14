@@ -947,14 +947,16 @@
         "next": "下一轮约 {{eta}}",
         "nextDue": "下一轮随时开始",
         "provisional": "第 {{target}} 轮前所有数字都是临时的",
-        "frozen": "窗口已在第 {{target}} 轮冻结"
+        "roundsFrozen": "已完成 {{done}} 轮",
+        "frozenExploratory": "对比窗口已在第 {{target}} 轮冻结，之后的轮次属于探索期"
       },
       "picker": {
         "label": "轮次",
-        "sweep": "例行轮",
-        "manual": "手动轮",
         "noted": "有观察",
-        "failures": "{{failures}}/{{cards}} 失败"
+        "failures": "{{failures}}/{{cards}} 失败",
+        "number": "第 {{n}} 轮",
+        "manualRun": "手动运行",
+        "backfilled": "补跑"
       },
       "note": {
         "label": "机器观察 · {{model}} · 不是结论",
@@ -979,8 +981,6 @@
         "guardDrops_one": "{{count}} 条因重复被拦下",
         "guardDrops_other": "{{count}} 条因重复被拦下",
         "missingVectors": "{{n}} 条帖子缺向量",
-        "deviations_one": "{{count}} 次模型不符",
-        "deviations_other": "{{count}} 次模型不符",
         "mostIn": "最像自己",
         "leastIn": "最不像自己",
         "mostAlike": "跨账号最相似",
@@ -995,7 +995,13 @@
         "drift": "比上一版移动了 {{v}}",
         "recentChange": "@{{username}} 这次梦后的最近",
         "newWords": "传开的新词",
-        "adoptedBy": "来自 @{{origin}}，被 {{adopters}} 接住"
+        "adoptedBy": "来自 @{{origin}}，被 {{adopters}} 接住",
+        "titleDated": "{{name}} · {{date}}",
+        "roundIdLine": "轮次 ID {{roundId}}",
+        "model": "模型：{{models}}",
+        "offPin_one": "{{count}} 次未用预注册模型（探索期）",
+        "offPin_other": "{{count}} 次未用预注册模型（探索期）",
+        "backfill": "补跑轮。它代表 {{date}} 那一轮，但实际是在 {{ranOn}} 和其他错过的轮次一起连续补跑的，时钟做了平移。它和相邻轮次在真实时间里只隔几分钟，不是两天。"
       },
       "storylines": {
         "title": "故事线",

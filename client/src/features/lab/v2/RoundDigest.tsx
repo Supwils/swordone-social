@@ -4,21 +4,34 @@
  * when the dream filed one) and which new words spread. Every number comes
  * from `GET /agents/rounds/:roundId`, computed from stored rows; nothing here
  * is model-written.
+ *
+ * Each arm names the model its cards actually ran on (`armModels`). After the
+ * freeze the arms run newer models than the pre-registered pins, so those cycles
+ * are marked exploratory in plain words rather than as red "mismatches", and a
+ * dream by such an arm is labelled with the model family that ran, not the arm.
+ * A backfilled round says so above everything else.
  */
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { Card } from '@/components/primitives';
 import type { RoundDigestDTO } from '@/features/lab/types';
+import type { ArmId, RoundListItem } from '@/features/lab/types';
 import { ArmName } from '@/features/lab/metrics/ArmName';
-import { ARM_IDS } from '@/features/lab/metrics/armColors';
+import { ARM_COLOR, ARM_IDS } from '@/features/lab/metrics/armColors';
 import { fmtNum } from '@/features/lab/metrics/format';
+import metricStyles from '@/features/lab/metrics/metrics.module.css';
+import { formatAbsolute } from '@/lib/formatDate';
+import { modelFamily } from '@/lib/modelFamily';
+import { roundName } from './RoundPicker';
 import s from './v2.module.css';
 
 type PostRef = RoundDigestDTO['highlights']['mostInCharacter'][number];
 type RecentDiff = NonNullable<RoundDigestDTO['changes']['dreams'][number]['recent']>;
 
 const userPath = (username: string) => `/u/${encodeURIComponent(username)}`;
+/** `claude:claude-sonnet-5-5` -> `claude-sonnet-5-5`; a bare backend stays as it is. */
+const modelOnly = (backendModel: string) => backendModel.slice(backendModel.indexOf(':') + 1);
 const postPath = (postId: string) => `/p/${encodeURIComponent(postId)}`;
 
 /**
@@ -43,10 +56,30 @@ function RecentChange({ recent, label }: { recent: RecentDiff; label: string }) 
   );
 }
 
-export function RoundDigest({ digest }: { digest: RoundDigestDTO }) {
+export function RoundDigest({
+  digest,
+  listItem,
+}: {
+  digest: RoundDigestDTO;
+  /** The round's row in the list, for its running number; absent for a round past the list. */
+  listItem?: RoundListItem;
+}) {
   const { t } = useTranslation();
   const postById = new Map(digest.posts.map((p) => [p.postId, p]));
   const { highlights, interactions, changes } = digest;
+  const startedAt = formatAbsolute(digest.round.startedAt);
+
+  /** The arm, or the family of the model it ran when that was not its pinned one. */
+  const ranAs = (arm: ArmId) => {
+    const models = digest.armModels[arm];
+    if (digest.outcomes[arm].deviations === 0 || models.length !== 1) return <ArmName arm={arm} />;
+    return (
+      <>
+        <span className={metricStyles.dot} style={{ background: ARM_COLOR[arm] }} aria-hidden />
+        {modelFamily(models[0]).label}
+      </>
+    );
+  };
 
   const postLink = (ref: PostRef) => {
     const p = postById.get(ref.postId);
@@ -73,13 +106,28 @@ export function RoundDigest({ digest }: { digest: RoundDigestDTO }) {
   return (
     <Card as="section" className={s.digest}>
       <h2 className={s.sectionTitle}>
-        {digest.round.ordinal !== null
-          ? t('lab.v2.digest.title', {
-              ordinal: digest.round.ordinal,
-              roundId: digest.round.roundId,
+        {listItem
+          ? t('lab.v2.digest.titleDated', {
+              name: roundName(t, listItem.number),
+              date: startedAt,
             })
-          : t('lab.v2.digest.titleUnnumbered', { roundId: digest.round.roundId })}
+          : digest.round.ordinal !== null
+            ? t('lab.v2.digest.title', {
+                ordinal: digest.round.ordinal,
+                roundId: digest.round.roundId,
+              })
+            : t('lab.v2.digest.titleUnnumbered', { roundId: digest.round.roundId })}
       </h2>
+      {listItem && (
+        <p className={s.note}>
+          {t('lab.v2.digest.roundIdLine', { roundId: digest.round.roundId })}
+        </p>
+      )}
+      {digest.backfill && (
+        <p role="note" className={s.banner}>
+          {t('lab.v2.digest.backfill', { date: startedAt, ranOn: digest.backfill.ranOn })}
+        </p>
+      )}
 
       <div className={s.outcomes}>
         {ARM_IDS.map((arm) => {
@@ -89,6 +137,13 @@ export function RoundDigest({ digest }: { digest: RoundDigestDTO }) {
               <span>
                 <ArmName arm={arm} />
               </span>
+              {digest.armModels[arm].length > 0 && (
+                <span className={s.note}>
+                  {t('lab.v2.digest.model', {
+                    models: digest.armModels[arm].map(modelOnly).join(', '),
+                  })}
+                </span>
+              )}
               <span>{t('lab.v2.digest.cards', { count: o.cards })}</span>
               <span>{t('lab.v2.digest.landed', { landed: o.landed, count: o.attempted })}</span>
               {o.failures > 0 && (
@@ -105,9 +160,7 @@ export function RoundDigest({ digest }: { digest: RoundDigestDTO }) {
                 <span>{t('lab.v2.digest.missingVectors', { n: o.missingPostVectors })}</span>
               )}
               {o.deviations > 0 && (
-                <span className={s.warn}>
-                  {t('lab.v2.digest.deviations', { count: o.deviations })}
-                </span>
+                <span className={s.note}>{t('lab.v2.digest.offPin', { count: o.deviations })}</span>
               )}
             </div>
           );
@@ -161,7 +214,7 @@ export function RoundDigest({ digest }: { digest: RoundDigestDTO }) {
           'dreams',
           changes.dreams.map((d) => (
             <li key={`${d.username}-${d.capturedAt}`}>
-              <Link to={userPath(d.username)}>@{d.username}</Link> <ArmName arm={d.arm} />{' '}
+              <Link to={userPath(d.username)}>@{d.username}</Link> {ranAs(d.arm)}{' '}
               <span className={s.num}>
                 {t('lab.v2.digest.drift', { v: fmtNum(d.driftFromPrev) })}
               </span>

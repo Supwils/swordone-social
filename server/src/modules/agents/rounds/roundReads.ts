@@ -23,6 +23,7 @@ import { TTLCache } from '../../../lib/ttlCache';
 import type { RoundDTO } from '../../../contract/lab/arms';
 import type { RoundsListDTO } from '../../../contract/lab/rounds';
 import { loadContagionInputs, roundAdoptions } from '../arms/contagion';
+import { backfillOf } from '../lab/backfill';
 import { loadInteractionEdges, type TimeWindow } from '../arms/homophily';
 import { SIMILARITY_SUMMARIES } from '../arms/metrics';
 import { loadRoundsState, parseRoundId, type RoundsState } from '../arms/rounds';
@@ -109,6 +110,10 @@ async function computeRoundsList(): Promise<RoundsListDTO> {
   ]);
   const notedIds = new Set(noted.map((r) => r.roundId));
   const postsBy = new Map(postRows.map((r) => [r.roundId as string, r.n]));
+  // 1-based among every sweep, oldest first: continues past the window's ordinals.
+  const sweepNumber = new Map(
+    state.rounds.filter((r) => r.kind === 'sweep').map((r, i) => [r.roundId, i + 1]),
+  );
   const failuresBy = new Map<string, number>();
   for (const c of state.cards) {
     if (c.outcome === 'fail') failuresBy.set(c.roundId, (failuresBy.get(c.roundId) ?? 0) + 1);
@@ -119,11 +124,13 @@ async function computeRoundsList(): Promise<RoundsListDTO> {
       kind: r.kind,
       startedAt: r.startedAt,
       ordinal: r.ordinal,
+      number: sweepNumber.get(r.roundId) ?? null,
       completed: r.completed,
       cards: r.cards,
       posts: postsBy.get(r.roundId) ?? 0,
       failures: failuresBy.get(r.roundId) ?? 0,
       hasObservation: notedIds.has(r.roundId),
+      backfill: backfillOf(r.roundId),
     })),
   };
 }

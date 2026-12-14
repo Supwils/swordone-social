@@ -947,14 +947,16 @@
         "next": "next round ≈ {{eta}}",
         "nextDue": "next round due",
         "provisional": "every number is provisional before round {{target}}",
-        "frozen": "window frozen at round {{target}}"
+        "roundsFrozen": "{{done}} rounds completed",
+        "frozenExploratory": "comparison window frozen at round {{target}}; later rounds are exploratory"
       },
       "picker": {
         "label": "Round",
-        "sweep": "sweep",
-        "manual": "manual",
         "noted": "note",
-        "failures": "{{failures}}/{{cards}} failed"
+        "failures": "{{failures}}/{{cards}} failed",
+        "number": "Round {{n}}",
+        "manualRun": "Manual run",
+        "backfilled": "backfilled"
       },
       "note": {
         "label": "Machine observation · {{model}} · not a conclusion",
@@ -979,8 +981,6 @@
         "guardDrops_one": "{{count}} duplicate drop",
         "guardDrops_other": "{{count}} duplicate drops",
         "missingVectors": "{{n}} without a post vector",
-        "deviations_one": "{{count}} model mismatch",
-        "deviations_other": "{{count}} model mismatches",
         "mostIn": "Most in character",
         "leastIn": "Least in character",
         "mostAlike": "Most alike across accounts",
@@ -995,7 +995,13 @@
         "drift": "moved {{v}} from the previous version",
         "recentChange": "最近 of @{{username}} after this dream",
         "newWords": "New words that spread",
-        "adoptedBy": "from @{{origin}}, picked up by {{adopters}}"
+        "adoptedBy": "from @{{origin}}, picked up by {{adopters}}",
+        "titleDated": "{{name}} · {{date}}",
+        "roundIdLine": "round id {{roundId}}",
+        "model": "Model: {{models}}",
+        "offPin_one": "{{count}} cycle off the pre-registered model (exploratory)",
+        "offPin_other": "{{count}} cycles off the pre-registered model (exploratory)",
+        "backfill": "Backfilled round. It stands in for {{date}}, but it ran late, on {{ranOn}}, back to back with the other missed rounds under a shifted clock. Real time between it and its neighbours was minutes, not two days."
       },
       "storylines": {
         "title": "Storylines",

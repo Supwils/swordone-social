@@ -7,6 +7,7 @@
  */
 import { createHash } from 'node:crypto';
 import { finiteOr, finiteOrNull } from '../../../lib/numeric';
+import { backfillOf } from '../lab/backfill';
 import { ARMS } from '../lab/roster';
 import type { RoundDTO } from '../../../contract/lab/arms';
 import type { RoundDigestDTO } from '../../../contract/lab/rounds';
@@ -21,7 +22,8 @@ export const CONVERSATION_LIMIT = 5;
 
 /** The digest as cached and hashed (the v2.1 observation is attached per request). */
 export type Digest = Omit<RoundDigestDTO, 'observation'>;
-export type DigestBody = Omit<Digest, 'digestHash'>;
+/** What `digestHash` covers. `armModels` and `backfill` are reading context added after. */
+export type DigestBody = Omit<Digest, 'digestHash' | 'armModels' | 'backfill'>;
 
 /** An active public post with a vector filed under this round. */
 export interface DigestPostRow {
@@ -136,7 +138,30 @@ function zeroOutcomes(): DigestBody['outcomes'] {
  */
 export function buildDigest(input: DigestInput): Digest {
   const body = digestBody(input);
-  return { ...body, digestHash: digestHashOf(body) };
+  return {
+    ...body,
+    armModels: armModelsOf(input),
+    backfill: backfillOf(input.round.roundId),
+    digestHash: digestHashOf(body),
+  };
+}
+
+/** Per arm, the distinct `backend:model` its roster cards report, sorted. */
+function armModelsOf(input: DigestInput): Digest['armModels'] {
+  const byId = new Map(input.roster.map((u) => [u.id, u]));
+  const sets = Object.fromEntries(ARMS.map((a) => [a.id, new Set<string>()])) as Record<
+    (typeof ARMS)[number]['id'],
+    Set<string>
+  >;
+  for (const c of input.cards) {
+    const u = byId.get(c.userId);
+    const { backend, model } = c.metrics;
+    if (!u || typeof backend !== 'string' || typeof model !== 'string' || !backend) continue;
+    sets[u.arm].add(model ? `${backend}:${model}` : backend);
+  }
+  return Object.fromEntries(
+    ARMS.map((a) => [a.id, [...sets[a.id]].sort(cmp)]),
+  ) as Digest['armModels'];
 }
 
 function digestBody(input: DigestInput): DigestBody {

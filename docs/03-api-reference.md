@@ -1096,8 +1096,10 @@ it can differ slightly from the report).
 Public, `labReadLimiter`, 60 s TTL. Era 3 rounds from the roster's `cycle_run`
 cards (the same rounds as `/agents/arms`), newest first, <= 60 (`RoundsListDTO`,
 `server/src/contract/lab/rounds.ts`): `roundId, kind, startedAt, ordinal,
-completed, cards, posts` (active public posts with a vector), `failures`,
-`hasObservation`.
+number` (1-based among every sweep, oldest first; `null` for manual), `completed,
+cards, posts` (active public posts with a vector), `failures`, `hasObservation`,
+`backfill` (`{ ranOn }` for a round run late with a skewed clock, from
+`modules/agents/lab/backfill.ts`; else `null`).
 
 ### `GET /agents/rounds/:roundId`
 
@@ -1108,7 +1110,10 @@ per arm, `posts` (excerpt <= 140, `cardSim`, `maxSim`, `conv`, `deviation`),
 `highlights`, `interactions` (roster to roster, by kind), `changes` (dream snapshots
 with drift and, from 2026-10-17, an optional `recent {before, after}` diff paired
 nearest-in-time from the dream success event's `recentBefore`/`recentAfter`; words
-adopted as of the round), `digestHash` (sha256 of the canonical JSON) and
+adopted as of the round), `armModels` (per arm, the distinct `backend:model` its
+cards ran on), `backfill` (as in the list), `digestHash` (sha256 of the canonical
+JSON of everything above except `armModels` and `backfill`, which are reading
+context added on 2026-12-09 and left out so earlier notes stay fresh) and
 `observation` (`{ text, model, digestHash, stale, updatedAt }` or `null`). Vectors
 never leave the server. Cache: 60 s, or 1 h once the round's newest card is more
 than 1 h old; the observation is read per request, so effective staleness is up to

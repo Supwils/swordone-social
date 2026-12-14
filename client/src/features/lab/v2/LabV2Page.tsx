@@ -135,7 +135,10 @@ export default function LabV2Page() {
   } else {
     digestBody = (
       <>
-        <RoundDigest digest={digestQ.data} />
+        <RoundDigest
+          digest={digestQ.data}
+          listItem={rounds.find((r) => r.roundId === digestQ.data.round.roundId)}
+        />
         <ObserverNote observation={digestQ.data.observation} />
       </>
     );
